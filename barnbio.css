@@ -1,0 +1,79 @@
+@import url("https://fonts.googleapis.com/css2?family=Limelight&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&family=Creepster&family=Limelight&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&display=swap');
+
+
+.kids-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.19rem;
+    padding: 1.5rem 1.2rem;
+    text-align: center;
+    background: linear-gradient(rgba(28, 12, 14, 0.78), rgba(43, 18, 21, 0.88)), #3f1418;
+    color: #f6efe4;
+    border-top: 1px solid rgba(248, 163, 4, 0.55);
+    border-bottom: 1px solid rgba(248, 163, 4, 0.55);
+    margin: 0;
+    border-bottom: none;
+}
+
+.kids-header__title {
+    font-size: 2rem;
+    font-family: 'Limelight';
+    font-weight: 400;
+    letter-spacing: 0.15rem;
+    margin: 0;
+    line-height: 1;
+    color: #f8ebd2;
+}
+
+.kids-header__description {
+    margin: 0;
+    font-family: "cormorant", serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 1.1rem;
+    letter-spacing: 0.03rem;
+    color: #f8ebd2;
+}
+
+.kids-header__filter {
+    margin: 0;
+    display: flex;
+    justify-content: flex-start;
+    padding: 1.5rem 1.5rem 1rem 3rem;
+    background: linear-gradient(rgba(28, 12, 14, 0.78), rgba(43, 18, 21, 0.88)), #3f1418;
+    border-top: 1px solid rgba(248, 163, 4, 0.55);
+    border-bottom: 1px solid rgba(248, 163, 4, 0.55);
+}
+
+.kids-header__select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 0.5rem 2rem 0.5rem 1.8rem;
+    font-size: 0.6rem;
+    font-family: "oswald", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 0.1rem;
+    color: #f8ebd2;
+    background-color: #3f1418;
+    background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12' fill='none' stroke='%23f8ebd2' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5'/%3E%3C/svg%3E"),
+    linear-gradient(rgba(28, 12, 14, 0.78), rgba(43, 18, 21, 0.88));
+    background-repeat: no-repeat, no-repeat;
+    background-position: right 0.8rem center, center;
+    margin: 0;
+    border-bottom: none;
+    border: 1px solid rgba(248, 163, 4, 0.55);
+    width: 130px;
+    min-width: 0;
+    cursor: pointer;
+    text-transform: uppercase;
+    border-radius: 0;
+    text-align: center;
+    
+    
+
+}
