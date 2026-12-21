@@ -1,11 +1,29 @@
-
-* {
+*{
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    padding: 20px;
+/*--- BAS ---*/
+:root{
+   
+}
+
+
+body{
+    background: var(--dark);
+    color: var(--cream);
+    font-family: var(--body);
+    line-height: 1.5rem;
+}
+
+
+/*--- HEADER ---*/
+.site-header{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 96px;
+    
 }
