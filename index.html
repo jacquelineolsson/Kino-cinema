@@ -1,15 +1,67 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang='en'>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cinema app</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Kiruna Bio - Stora känslor. På stor duk.</title>
+    <link rel='stylesheet' href='style.css'>
 </head>
 <body>
-    <h1> Kino Cinema</h1>
+    <!--HEADER / MENY-->
+
+    <header class="site-header">
+        <a class="logo" href="#start" aria-label="Kiruna Bio – till startsidan">
+            <img class="logo" src="images/logo/kiruna-bio.svg" alt="Kiruna Bio">
+        </a>
+
+        <nav id="huvudmeny" class="nav" aria-label="Huvudmeny">
+            <ul class="nav-list">
+                <li><a href="#start" class="nav-link is-active">Start</a></li>
+                <li><a href="#kalendarium" class="nav-link">Kalendarium</a></li>
+                <li><a href="#filmer" class="nav-link is-active">Filmer</a></li>
+                <li><a href="#barnbio" class="nav-link is-active">Barnbio</a></li>
+                <li><a href="#evenemang" class="nav-link is-active">Evenemang</a></li>
+                <li><a href="#om-oss" class="nav-link is-active">Om oss</a></li>
+            </ul>
+            <a href="kontakt" class="btn btn-small">Kontakt</a>
+        </nav>
+    </header>
 
 
-    <script src="script.js"></script>
+    <main id="start">
+
+            <!-- HERO -->
+             <section class="hero">
+                <img class="hero-background" src="images/photos/kiruna-marquee.jpg" alt="Kiruna Bios neonskylt i snön">
+                <div class="hero-content">
+                    <h1 class="hero-title" id="hero-id">
+                        
+                    </h1>
+                </div>
+            </section>
+
+
+            
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div site-footer-inner>
+            <a class="site-footer-logo" href="#start" aria-label="Kiruna Bio – till startsidan">
+                <img src="images/logo/kiruna-bio-horizontal.svg" alt="Kiruna Bio">
+            </a>
+            <p class="site-footer-tagline">En biograf för alla filmälskare</p>
+            <ul class="site-footer-links">
+                <li><a href="hitta-hit">Hitta hit</a></li>
+                <li><a href="tillganglighet">Tillgänglighet</a></li>
+                <li><a href="kontakt">Kontakt</a></li>
+            </ul>
+        </div>
+    </footer>
+    
+
+
+
+    <script src="js/menu.js"></script>
 </body>
 </html>
