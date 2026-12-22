@@ -1,35 +1,4 @@
 
-// byta ut med fetch och json senare, enbart testdata för att kunna visa filmerna direkt i webbläsaren
-const TEST_movies = [
-    {
-    id: "julen",
-    title: "julen är här",
-    age: 0,
-    ageLabel: "barntillåten",
-    time: "Lördag 10:00",
-    poster: "images/julen.jpg",
-    description: "En mysig julfilm för hela familjen."
-    },
-    {
-        id: "snömannen",
-        title: "Snömannen",
-        age: 7,
-        ageLabel: "Från 7 år",
-        time: "Söndag 14:00",
-        poster: "images/snomannen.jpg",
-        description: "En spännande äventyrsfilm om en pojke och hans vän, snömannen."
-    },
-    {
-        id: "draktränaren",
-        title: "Draktränaren",
-        age: 11,
-        ageLabel: "Från 11 år",
-        time: "Lördag 16:00",
-        poster: "images/draktranaren.jpg",
-        description: "En actionfylld film om en pojke som tränar drakar."
-    }
-];
-
 const ageFilter = document.getElementById("age-filter");
 const kidsMoviesContainer = document.getElementById("kids-movies");
 
@@ -39,41 +8,58 @@ if (!ageFilter || !kidsMoviesContainer) {
 
 let allMovies = [];
 
-// Hämta filmer från json-fil när dom är redo
+// Hämta filmer från json-fil
 async function loadMovies() {
     try {
-        //constresponse = await fetch("movies.json");
-        //if (!response.ok) { throw ner Error("Något gick fel vid hämtning av filmer."); }
-        //const data = await response.json();
-        //allMovies = Array.isArray(data) ? data : data.movies;
+        const response = await fetch("movie.json");
 
-        allMovies = TEST_movies; // Använd testdata för att visa filmer direkt i webbläsaren
-        renderMovies(ageFilter.value);
+        if (!response.ok)
+            { throw new Error("Kunde inte hämta filmer."); }
+
+        const data = await response.json();
+        const movieList = Array.isArray(data) ? data : data.movies;
+
+        // Sparar bara filmer där isKidsMovie är true
+        allMovies = movieList.filter((movie) => movie.isKidsMovie === true);
+
+        // Visa filmerna direkrt när de är laddade
+        renderMovies(ageFilter.value || "all");
     } catch (error) {
         console.error("Kunde inte ladda barnfilmer:", error);
         kidsMoviesContainer.innerHTML = "<p>Kunde inte ladda barnfilmer. Försök igen senare.</p>";
     }
 }
-//
+
 function getFilteredMovies(selectedAge) {
     if (selectedAge === "all") {
         return allMovies;
     }
-    return allMovies.filter((movie) => String(movie.age) === selectedAge);
+    const maxAge = Number(selectedAge);
+    return allMovies.filter((movie) => movie.ageLimit <= maxAge);
 }
 
 function renderMovies(selectedAge) {
     const filteredMovies = getFilteredMovies(selectedAge);
 
-    kidsMoviesContainer.innerHTML = filteredMovies.length > 0 ? filteredMovies.map((movie) => `
+    kidsMoviesContainer.innerHTML = filteredMovies.length > 0 ? filteredMovies.map((movie) => {
+        const ageText = movie.ageLimit === 0
+        ? "Barntillåten"
+        : `Från ${movie.ageLimit} år`;
+
+        const nextScreening = movie.screenings && movie.screenings.length > 0
+        ? `${movie.screenings[0].date} kl. ${movie.screenings[0].time}`
+        : "Ingen visning planerad";
+
+        return `
         <article class="kids-movie-card">
-            <img src="${movie.poster}" alt="${movie.title}">
             <h2>${movie.title}</h2>
-            <p>${movie.ageLabel}</p>
-            <p>${movie.time}</p>
-            <p>${movie.description}</p>
+            <p>${ageText} ${movie.durationMinutes} min</p>
+            <p>${movie.genre}</p>
+            <p>${nextScreening}</p>
         </article>
-    `).join("") : "<p>Inga filmer hittades för den valda åldersgruppen.</p>";
+        `;
+}).join("")
+: "<p>Inga filmer hittades för den valda åldersgruppen.</p>";
 }
 
 ageFilter.addEventListener("change", (event) => {
