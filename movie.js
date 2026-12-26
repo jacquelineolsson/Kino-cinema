@@ -4,6 +4,7 @@ function createMovieCard(movie) {
   const card = document.createElement("article");
   card.className = "movie-card";
   card.innerHTML = `
+  <img src="${movie.poster}" alt="Poster for ${movie.title}">
   <h2>${movie.title}</h2>
   <p>${movie.genre}</p>
   <p>${movie.durationMinutes} min</p>

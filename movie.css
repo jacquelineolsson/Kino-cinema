@@ -14,3 +14,11 @@ main {
   border-radius: 8px;
   padding: 16px;
 }
+.movie-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
