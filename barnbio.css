@@ -13,9 +13,7 @@
     background: linear-gradient(rgba(28, 12, 14, 0.78), rgba(43, 18, 21, 0.88)), #3f1418;
     color: #f6efe4;
     border-top: 1px solid rgba(248, 163, 4, 0.55);
-    border-bottom: 1px solid rgba(248, 163, 4, 0.55);
     margin: 0;
-    border-bottom: none;
 }
 
 .kids-header__title {
@@ -38,7 +36,7 @@
     color: #f8ebd2;
 }
 
-.kids-header__filter {
+.kids-age-filter {
     margin: 0;
     display: flex;
     justify-content: flex-start;
@@ -65,7 +63,6 @@
     background-repeat: no-repeat, no-repeat;
     background-position: right 0.8rem center, center;
     margin: 0;
-    border-bottom: none;
     border: 1px solid rgba(248, 163, 4, 0.55);
     width: 130px;
     min-width: 0;
