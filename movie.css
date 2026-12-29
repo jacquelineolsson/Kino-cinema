@@ -2,7 +2,7 @@ main {
   padding: 24px;
 }
 
-#movie-list {
+.movie-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 24px;
@@ -21,4 +21,7 @@ main {
   object-fit: cover;
   border-radius: 4px;
   margin-bottom: 12px;
+}
+main h2 {
+  margin-top: 32px;
 }
