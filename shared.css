@@ -1,0 +1,32 @@
+/*Kiruna Bio - Sprint 1
+    Shared Colors and fonts for style.css
+    KEEP THIS CSS AS IS
+    Usage: color: var (--cream)
+*/
+
+:root{
+    /*BASIC FÄRGERNA*/
+    --red: #49151d;
+    --gold:#d7a934;
+    --dark:#180e0f;
+    --brass:#a87a52;
+    --cream: #fff1d8;
+    --pale: #fae6be;
+
+    /*Extra Nyanser som används i HEADER, MENY, KNAPPAR och FOOTER*/
+    --dark-2:#190e0e;                     /* header, mobilmeny */
+    --dark-3: #241315;                    /* header-gradient (mitten) */
+    --dark-btn: rgba(27, 11, 11, .92);    /* Knappbakgrund */
+    --gold-glow: rgba(231, 190, 131, .35);/* Sken/Lyser upp runt knapp vid hover */
+    --wine-1: rgba(60, 16, 28, .86);      /* footer-overlay (överst) */
+    --wine-2: rgba(48, 14, 26, .9);       /* footer-overlay (nederst) */
+
+    
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --notable: "Notable", "Arial Narrow", sans-serif; /*TEXT STILEN JAG HAR VALT FINNS BARA I tjocklek 400... MEN KAN*/
+    --body: Arial, sans-serif;
+
+}
+
+
+
