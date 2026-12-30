@@ -69,15 +69,20 @@ main{
     min-height: var(--header-h);
     padding: 0 clamp(20px, 3.4vw, 44px) 0 clamp(24px, 4.5vw, 58px);
     background:
-        url("images/ornaments/header-border.svg") center / 100% 100% no-repeat,
         linear-gradient(90deg, var(--dark-2), var(--dark-3) 54%, var(--dark-2));
-    border-bottom: 1px solid var(--gold);
+    border-bottom: 2px solid var(--gold);                                               /*guld linjen för HEADER*/
     z-index: 10;
 }
 
-.logo-full{
+.logo{
+    flex-shrink: 0;
+}
+
+.logo-full{                     /*HEADER LOGGANs STUFF*/
     display: block;
     width: 180px;
+    max-width: none;
+    flex-shrink: 0;
 }
 
 .nav{
@@ -126,4 +131,82 @@ main{
         url("images/photos/diamond.svg") center / 9px 9px no-repeat,
         linear-gradient(var(--gold), var(--gold)) left center / calc(50% - 14px) 1px no-repeat,
         linear-gradient(var(--gold), var(--gold)) right center / calc(50% - 14px) 1px no-repeat;
+}
+
+/*--- HERO ---*/
+.hero{
+    display: flex;
+    align-items: center;
+    min-height: clamp(400px, 32vw, 640px);
+    padding: 40px 6vw;
+    background:
+        linear-gradient(90deg, var(--dark) 22%, rgba(24, 14, 15, .8) 38%, transparent 50%),         /*så bilden blir blurrig på vänster sida och hela bilden är på HÖGER*/
+        url("images/photos/kiruna-marquee.jpg") right top / cover no-repeat;
+
+}
+
+.hero-content{
+    width: max-content;
+    max-width: 100%;
+}
+
+.hero-title{
+    font-weight: 400;
+    line-height: 1.05;
+    text-transform: uppercase;
+
+}
+
+.hero-welcome{                      /*VÄLKOMMEN TILL  - text biten*/
+    display: block;
+    font-family: var(--notable);
+    font-weight: 500;
+    font-size: clamp(1rem, 1.6vw, 2rem);
+    letter-spacing: .14em;
+
+}
+
+.hero-name{                         /*Kiruna Bio - under VÄLKOMMEN TILL*/
+    display: block;
+    font-family: var(--notable);
+    font-size: clamp(2.4rem, 4.6vw, 5.6rem);
+    white-space: nowrap;
+}
+
+/* Dubel guldlinjerna med KIRUINA BIO  LOGGAN i mitten */
+.hero-divider{
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+    gap: 1.3vw;
+    margin: 1.8vw 0 1.4vw;
+    color: var(--gold);
+}
+.hero-divider::before, .hero-divider::after{
+    content: "";
+    height: 8px;
+    border-block: 1px solid var(--gold);
+}
+
+.hero-divider img{                              /*fixar guldfjädern så den inte blir för stor*/
+    width: clamp(40px, 3.3vw, 72px);
+}
+
+.hero-tagline{                                  /*Stora känslor. På stor duk. - TEXTEN*/
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 445;
+    font-size: clamp(1.35rem, 2.4vw, 3rem);
+    color: var(--pale);
+    text-align: center;
+    margin-bottom: 2.2vw;
+}
+
+.hero-btn{
+    justify-content: space-between;
+    gap: 2.3em;
+    margin-top: 8px;
+    padding: .7em 1.2em .7em 2em;
+    font-size: clamp(1rem, 1.45vw, 1.75rem);
+    letter-spacing: .08em;
 }
