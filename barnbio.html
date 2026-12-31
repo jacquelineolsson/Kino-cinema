@@ -4,18 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Barnbio - Kiruna Biograf</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Notable&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="barnbio.css">
 </head>
 <body>
-    <header class="kids-header">
+    <header class="site-header">
+        <a class="logo" href="#start" aria-label="Kiruna Bio – till startsidan">
+            <img class="logo-full" src="images/logo/kiruna-bio.svg" alt="Kiruna Bio">
+        </a>
+
+        <nav id="huvudmeny" class="nav" aria-label="Huvudmeny">
+            <ul class="nav-list">
+                <li><a href="#start" class="nav-link">Start</a></li>        
+                <li><a href="#kalendarium" class="nav-link">Kalendarium</a></li>
+                <li><a href="#filmer" class="nav-link">Filmer</a></li>
+                <li><a href="#barnbio" class="nav-link is-active" aria-current="page">Barnbio</a></li>
+                <li><a href="#evenemang" class="nav-link">Evenemang</a></li>
+                <li><a href="#om-oss" class="nav-link">Om oss</a></li>
+            </ul>
+            <a href="kontakt" class="btn btn-small">Kontakt</a>
+        </nav>
+    </header>
+
+    <section class="kids-header">
         <h1 class="kids-header__title">BARNBIO</h1>
-        <p class="kids-header__description">Hitta en film för hela familjen.</p>  <!-- kids-description om vi ej kör på BEM-->
-    </header>  
+        <p class="kids-header__description">Hitta en film för hela familjen.</p>  
+    </section>  
 
     <main class="kids-main">
-        <div class="kids-header__filter">   <!---  age-filter om vi ej kör på BEM-->
-            <select id="age-filter" class="kids-header__select" aria-label="Välj åldersgrupp"> <!---age-select om vi ej kör på BEM-->
+        <div class="kids-age-filter">   
+            <select id="age-filter" class="kids-header__select" aria-label="Välj åldersgrupp"> 
                 <option value="all">ALLA ÅLDRAR</option>
                 <option value="0">Barntillåten</option>
                 <option value="7">Från 7 år</option>
