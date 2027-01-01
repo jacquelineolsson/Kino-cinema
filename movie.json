@@ -6,9 +6,24 @@
     "genre": "Action, Crime, Drama",
     "durationMinutes": 110,
     "ageLimit": 11,
+    "rating": 4.2,
+    "reviewCount": 128,
     "isKidsMovie": false,
     "isUpcoming": false,
     "poster": "images/cat.jpg",
+    "description": "Harry Potter tror att han är en helt vanlig pojke, men hans liv förändras när ett mystiskt antagningsbrev till Hogwarts skola för häxkonster och trolldom anländer. Där upptäcker han en magisk värld fylld av vänskap, äventyr och hemligheter. Tillsammans med sina nya vänner Ron Weasley och Hermione Granger börjar Harry utforska Hogwarts och upptäcker snart att det finns mörka krafter som hotar både honom och den magiska världen.",
+    "director": "Mark Mylod",
+    "writer": "Francesca Gardiner",
+    "actors": [
+    "Dominic McLaughlin",
+    "Arabella Stanton",
+    "Alastair Stout",
+    "John Lithgow",
+    "Janet McTeer",
+    "Paapa Essiedu",
+    "Nick Frost",
+    "Warwick Davis"
+    ],
     "screenings": [
       {
         "date": "2026-12-15",
@@ -115,9 +130,24 @@
     "genre": "Mystery, Drama",
     "durationMinutes": 100,
     "ageLimit": 15,
+    "rating": 5,
+    "reviewCount": 395,
     "isKidsMovie": false,
     "isUpcoming": false,
     "poster": "images/cat.jpg",
+    "description": "Harry Potter tror att han är en helt vanlig pojke, men hans liv förändras när ett mystiskt antagningsbrev till Hogwarts skola för häxkonster och trolldom anländer. Där upptäcker han en magisk värld fylld av vänskap, äventyr och hemligheter. Tillsammans med sina nya vänner Ron Weasley och Hermione Granger börjar Harry utforska Hogwarts och upptäcker snart att det finns mörka krafter som hotar både honom och den magiska världen.",
+    "director": "Mark Mylod",
+    "writer": "Francesca Gardiner",
+    "actors": [
+    "Dominic McLaughlin",
+    "Arabella Stanton",
+    "Alastair Stout",
+    "John Lithgow",
+    "Janet McTeer",
+    "Paapa Essiedu",
+    "Nick Frost",
+    "Warwick Davis"
+    ],
     "screenings": [
       {
         "date": "2026-12-21",
@@ -194,9 +224,24 @@
     "genre": "Animation, Family",
     "durationMinutes": 75,
     "ageLimit": 0,
+    "rating": 4,
+    "reviewCount": 79,
     "isKidsMovie": true,
     "isUpcoming": false,
     "poster": "images/cat.jpg",
+    "description": "Harry Potter tror att han är en helt vanlig pojke, men hans liv förändras när ett mystiskt antagningsbrev till Hogwarts skola för häxkonster och trolldom anländer. Där upptäcker han en magisk värld fylld av vänskap, äventyr och hemligheter. Tillsammans med sina nya vänner Ron Weasley och Hermione Granger börjar Harry utforska Hogwarts och upptäcker snart att det finns mörka krafter som hotar både honom och den magiska världen.",
+    "director": "Mark Mylod",
+    "writer": "Francesca Gardiner",
+    "actors": [
+    "Dominic McLaughlin",
+    "Arabella Stanton",
+    "Alastair Stout",
+    "John Lithgow",
+    "Janet McTeer",
+    "Paapa Essiedu",
+    "Nick Frost",
+    "Warwick Davis"
+    ],
     "screenings": [
       {
         "date": "2026-12-21",
@@ -273,9 +318,24 @@
     "genre": "Sci-fi, Adventure, Drama",
     "durationMinutes": 110,
     "ageLimit": 15,
+    "rating": 4.2,
+    "reviewCount": 128,
     "isKidsMovie": false,
     "isUpcoming": false,
     "poster": "images/cat.jpg",
+    "description": "Harry Potter tror att han är en helt vanlig pojke, men hans liv förändras när ett mystiskt antagningsbrev till Hogwarts skola för häxkonster och trolldom anländer. Där upptäcker han en magisk värld fylld av vänskap, äventyr och hemligheter. Tillsammans med sina nya vänner Ron Weasley och Hermione Granger börjar Harry utforska Hogwarts och upptäcker snart att det finns mörka krafter som hotar både honom och den magiska världen.",
+    "director": "Mark Mylod",
+    "writer": "Francesca Gardiner",
+    "actors": [
+    "Dominic McLaughlin",
+    "Arabella Stanton",
+    "Alastair Stout",
+    "John Lithgow",
+    "Janet McTeer",
+    "Paapa Essiedu",
+    "Nick Frost",
+    "Warwick Davis"
+    ],
     "screenings": [
       {
         "date": "2027-01-04",
@@ -322,9 +382,24 @@
     "genre": "Drama, Thriller, Mystery",
     "durationMinutes": 140,
     "ageLimit": 18,
+    "rating": 2.8,
+    "reviewCount": 8,
     "isKidsMovie": false,
     "isUpcoming": false,
     "poster": "images/cat.jpg",
+    "description": "Harry Potter tror att han är en helt vanlig pojke, men hans liv förändras när ett mystiskt antagningsbrev till Hogwarts skola för häxkonster och trolldom anländer. Där upptäcker han en magisk värld fylld av vänskap, äventyr och hemligheter. Tillsammans med sina nya vänner Ron Weasley och Hermione Granger börjar Harry utforska Hogwarts och upptäcker snart att det finns mörka krafter som hotar både honom och den magiska världen.",
+    "director": "Mark Mylod",
+    "writer": "Francesca Gardiner",
+    "actors": [
+    "Dominic McLaughlin",
+    "Arabella Stanton",
+    "Alastair Stout",
+    "John Lithgow",
+    "Janet McTeer",
+    "Paapa Essiedu",
+    "Nick Frost",
+    "Warwick Davis"
+    ],
     "screenings": [
       {
         "date": "2027-01-06",
@@ -383,9 +458,24 @@
     "genre": "Horror, Drama, Mystery",
     "durationMinutes": 180,
     "ageLimit": 18,
+    "rating": 3.8,
+    "reviewCount": 64,
     "isKidsMovie": false,
     "isUpcoming": true,
     "poster": "images/cat.jpg",
+    "description": "Harry Potter tror att han är en helt vanlig pojke, men hans liv förändras när ett mystiskt antagningsbrev till Hogwarts skola för häxkonster och trolldom anländer. Där upptäcker han en magisk värld fylld av vänskap, äventyr och hemligheter. Tillsammans med sina nya vänner Ron Weasley och Hermione Granger börjar Harry utforska Hogwarts och upptäcker snart att det finns mörka krafter som hotar både honom och den magiska världen.",
+    "director": "Mark Mylod",
+    "writer": "Francesca Gardiner",
+    "actors": [
+    "Dominic McLaughlin",
+    "Arabella Stanton",
+    "Alastair Stout",
+    "John Lithgow",
+    "Janet McTeer",
+    "Paapa Essiedu",
+    "Nick Frost",
+    "Warwick Davis"
+    ],
     "screenings": []
   },
   {
@@ -395,9 +485,24 @@
     "genre": "Action, Comedy, Adventure",
     "durationMinutes": 120,
     "ageLimit": 11,
+    "rating": 4.6,
+    "reviewCount": 178,
     "isKidsMovie": false,
     "isUpcoming": true,
     "poster": "images/cat.jpg",
+    "description": "Harry Potter tror att han är en helt vanlig pojke, men hans liv förändras när ett mystiskt antagningsbrev till Hogwarts skola för häxkonster och trolldom anländer. Där upptäcker han en magisk värld fylld av vänskap, äventyr och hemligheter. Tillsammans med sina nya vänner Ron Weasley och Hermione Granger börjar Harry utforska Hogwarts och upptäcker snart att det finns mörka krafter som hotar både honom och den magiska världen.",
+    "director": "Mark Mylod",
+    "writer": "Francesca Gardiner",
+    "actors": [
+    "Dominic McLaughlin",
+    "Arabella Stanton",
+    "Alastair Stout",
+    "John Lithgow",
+    "Janet McTeer",
+    "Paapa Essiedu",
+    "Nick Frost",
+    "Warwick Davis"
+    ],
     "screenings": []
   }
 ]

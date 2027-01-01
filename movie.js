@@ -10,8 +10,14 @@ function createMovieCard(movie) {
   <p>${movie.genre}</p>
   <p>${movie.durationMinutes} min</p>
 `;
+
+/* test ville se om det gick att klicka på ett kort och komma till film detaljer */
+  card.addEventListener("click", () => {
+    window.location.href = `movie-details.html?id=${movie.id}`;
+  });
   return card;
 }
+
 
 fetch("movie.json")
   .then(response => response.json())
