@@ -210,3 +210,69 @@ main{
     font-size: clamp(1rem, 1.45vw, 1.75rem);
     letter-spacing: .08em;
 }
+
+
+/*--- FOOTER ---*/
+.site-footer{
+    padding: 0 clamp(20px, 2.4vw, 30px);
+    background:
+        linear-gradient(var(--wine-1), var(--wine-2)),                                  /*vinrött lager thingi över bilden*/
+        url("images/photos/kiruna-northern-lights.jpg") center / cover no-repeat;       /*Kiruna Northen lights bilden*/
+    border-top: 2px solid var(--brass);
+}
+
+.site-footer-inner{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 106px;
+    gap: 24px;
+    border-bottom: 2px solid var(--gold);                   /*guld linjen längst ner i footern*/
+    padding: 0 clamp(20px, 2.2vw, 28px) 4px;
+
+}
+
+.site-footer-logo img{
+    width: clamp(180px, 19vw, 243px);
+}
+
+.site-footer-tagline{                                       /*Taglinen för footern "En biograf för alla filmälskare" */
+   font-family: var(--serif);
+   color: var(--cream);
+   text-align: center;                         
+   flex:1;
+   font-style: italic;                                      /*Gör så fonten ser mer fancy ut*/
+   font-weight: 500;                                        /*TJOCKLEK på fonten*/
+   font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+
+}
+
+.site-footer-links{
+    display: flex;
+    align-items: center;
+}
+
+.site-footer-links li + li::before{                                             /*diamant mellan länkarna*/
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin: 10px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    vertical-align: middle;
+    
+}
+
+.site-footer-links a{
+    font-family: var(--notable);
+    font-size: clamp(.7rem, .95vw, .9rem);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color .2s;
+}
+
+.site-footer-links a:hover, .site-footer-links a:focus-visible{
+    color: var(--gold);
+}
