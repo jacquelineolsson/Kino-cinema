@@ -199,22 +199,30 @@ body.kalendarium {
   gap: 12px;
 }
 
-.today-label {
+.day-options button {
   display: grid;
   place-items: center;
   min-height: 52px;
-  min-width: 118px;
+  min-width: min(118px, 100%);
   padding: 8px 18px;
   font: 400 clamp(.8rem, 1.03vw, 1rem)/1.45 var(--notable);
   letter-spacing: .07em;
   text-transform: uppercase;
-  background: var(--gold);
-  color: var(--dark);
   border: 1px solid var(--gold);
+  color: var(--pale);
+  background: transparent;
 }
 
-@media (max-width: 760px) {
-  .today-label { min-height: 46px; min-width: 0; padding: 10px 15px; font-size: .7rem; }
+.day-options button[aria-pressed="true"],
+.day-options button:hover {
+  background: var(--gold);
+  color: var(--dark);
+}
+
+.day-options button:hover { box-shadow: 0 0 16px var(--gold-glow); }
+
+@container (max-width: 40rem) {
+  .day-options button { padding-inline: 6px; }
 }
 
 .day-heading {

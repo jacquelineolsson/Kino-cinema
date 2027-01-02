@@ -36,20 +36,21 @@
     <main id="innehall" tabindex="-1">
       <div class="calendar-banner">
         <h1>Kalendarium</h1>
-        <p>Se alla dagens visningstider.</p>
+        <p>Se visningar idag och imorgon.</p>
       </div>
 
       <section class="day-program" aria-labelledby="day-heading">
-        <div class="day-options">
-          <span class="today-label" aria-current="date">Idag</span>
+        <div class="day-options" role="group" aria-label="Välj dag">
+          <button type="button" data-offset="0" aria-pressed="true" aria-controls="screenings">Idag</button>
+          <button type="button" data-offset="1" aria-pressed="false" aria-controls="screenings">Imorgon</button>
         </div>
 
-        <div class="day-heading">
-          <h2 id="day-heading"><time id="today"></time></h2>
-          <span id="screening-count" aria-live="polite"></span>
+        <div class="day-heading" aria-live="polite" aria-atomic="true">
+          <h2 id="day-heading"><time id="selected-date"></time></h2>
+          <span id="screening-count"></span>
         </div>
         <p id="load-error" role="alert"></p>
-        <ol id="screenings" aria-label="Dagens visningar"></ol>
+        <ol id="screenings" aria-labelledby="day-heading"></ol>
       </section>
     </main>
 
