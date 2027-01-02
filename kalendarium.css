@@ -1,0 +1,388 @@
+/* The shared header and palette come from style.css and shared.css. */
+@font-face {
+  font-family: Notable;
+  src: url("assets/kalendarium/fonts/Notable-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("assets/kalendarium/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("assets/kalendarium/fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+body.kalendarium {
+  container-type: inline-size;
+  min-height: 100svh;
+  color-scheme: dark;
+  font-synthesis: none;
+}
+
+.kalendarium :focus-visible {
+  outline: 2px solid var(--pale);
+  outline-offset: 4px;
+}
+
+.calendar-skip {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  padding: 14px;
+  background: var(--dark);
+  z-index: 20;
+}
+
+.calendar-skip:not(:focus) {
+  clip-path: inset(100%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+}
+
+/* Keep the header gradient without the optional frame. */
+.kalendarium .site-header {
+  flex: none;
+  background: linear-gradient(90deg, var(--dark-2), var(--dark-3) 54%, var(--dark-2));
+}
+
+.kalendarium .nav [aria-disabled] {
+  cursor: default;
+  background-color: transparent;
+  color: var(--cream);
+  box-shadow: none;
+}
+
+.calendar-menu { display: none; }
+
+@container (max-width: 72rem) {
+  .kalendarium .site-header {
+    min-height: 86px;
+    padding-inline: 5.5%;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .kalendarium .logo-full { width: 150px; }
+  .calendar-menu:not([hidden]) {
+    display: inline-flex;
+    margin-left: auto;
+    align-items: center;
+    gap: 12px;
+    font: 400 .9rem var(--notable);
+    letter-spacing: .075em;
+    min-height: 44px;
+    text-transform: uppercase;
+  }
+
+  .calendar-menu span {
+    height: 17px;
+    width: 24px;
+    border-block: 1.5px solid var(--gold);
+    background: linear-gradient(var(--gold), var(--gold)) center / 100% 1.5px no-repeat;
+  }
+
+  .calendar-menu[aria-expanded="true"] span {
+    height: 24px;
+    border: 0;
+    background:
+      linear-gradient(45deg, transparent 47%, var(--gold) 48% 52%, transparent 53%),
+      linear-gradient(-45deg, transparent 47%, var(--gold) 48% 52%, transparent 53%);
+  }
+
+  .kalendarium .nav {
+    flex-basis: 100%;
+    flex-direction: column;
+    padding: 14px 0 22px;
+  }
+
+  .kalendarium .nav-list {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .calendar-menu:not([hidden])[aria-expanded="false"] + .nav { display: none; }
+  .calendar-menu[aria-expanded="true"] + .nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    justify-content: flex-start;
+    background: var(--dark-2);
+    border-block: 1px solid var(--gold);
+    box-shadow: 0 12px 24px #0006;
+    max-height: calc(100dvh - 88px);
+    overflow-y: auto;
+  }
+}
+
+@container (max-width: 44rem) {
+  .kalendarium .site-header { min-height: 76px; }
+  .kalendarium .logo-full { width: min(134px, 43vw); }
+  .calendar-menu:not([hidden]) { font-size: .8rem; gap: 9px; }
+  .calendar-menu span { width: 21px; }
+}
+
+.calendar-page {
+  container-type: inline-size;
+  width: 100%;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  background: linear-gradient(var(--dark-3), var(--dark) 64%, #201012);
+}
+
+.calendar-page img { width: 100%; }
+.calendar-page a:hover { color: var(--gold); }
+
+.calendar-banner {
+  position: relative;
+  min-height: clamp(150px, 12vw, 205px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 0;
+  text-align: center;
+  background: linear-gradient(90deg, #190d0e69, #240909d1, #18090969),
+              url("assets/kalendarium/cinema-auditorium.jpg") 50% 44.8% / cover;
+  border-bottom: 1px solid var(--brass);
+}
+
+.calendar-banner h1 {
+  font: 400 clamp(1.7rem, 3.55vw, 3.95rem)/1.16 var(--notable);
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+
+.calendar-banner p {
+  margin-top: 7px;
+  font: italic 500 clamp(1.35rem, 2.1vw, 1.9rem)/1.22 var(--serif);
+  color: var(--pale);
+  letter-spacing: .009em;
+}
+
+.calendar-banner::before,
+.calendar-banner::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 13px);
+  width: 19.14%;
+  height: clamp(18px, 1.62vw, 28px);
+  background: url("assets/kalendarium/rule.svg") center / 100% 100% no-repeat;
+}
+
+.calendar-banner::before { left: 6.4%; }
+.calendar-banner::after { right: 6.4%; }
+
+@container (760px < width < 48rem) {
+  .calendar-banner::before, .calendar-banner::after { display: none; }
+}
+
+.day-program {
+  width: 88.125%;
+  max-width: 1380px;
+  margin: clamp(26px, 2.35vw, 42px) auto clamp(35px, 4vw, 62px);
+}
+
+.day-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.today-label {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  min-width: 118px;
+  padding: 8px 18px;
+  font: 400 clamp(.8rem, 1.03vw, 1rem)/1.45 var(--notable);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  background: var(--gold);
+  color: var(--dark);
+  border: 1px solid var(--gold);
+}
+
+@media (max-width: 760px) {
+  .today-label { min-height: 46px; min-width: 0; padding: 10px 15px; font-size: .7rem; }
+}
+
+.day-heading {
+  margin-top: clamp(24px, 2.25vw, 40px);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--brass);
+}
+
+.day-heading h2 {
+  font: 600 clamp(2rem, 3.1vw, 3.3rem)/1.16 var(--serif);
+  letter-spacing: .006em;
+  color: var(--pale);
+}
+
+.day-heading time { display: block; }
+.day-heading time::first-letter { text-transform: uppercase; }
+#screening-count, .showing-language, .calendar-footer > :last-child {
+  font: 400 clamp(.73rem, .93vw, .9rem)/1.45 var(--notable);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+#screening-count, .showing-language { color: var(--gold); }
+#load-error:not(:empty) { padding: 2rem 0; }
+#screenings { list-style: none; }
+
+/* Each row represents a single start time, including repeat screenings. */
+.showing {
+  padding: clamp(16px, 1.5vw, 24px) 0;
+  display: grid;
+  grid-template-columns: clamp(86px, 7vw, 114px) minmax(max-content, 17.2%) minmax(0, 1fr);
+  align-items: center;
+  border-bottom: 1px solid #744936;
+}
+
+.showing-poster {
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border: 1px solid var(--brass);
+  background: url("assets/kalendarium/sunburst.svg") center / 42% auto no-repeat,
+              linear-gradient(var(--red), var(--dark-2));
+}
+
+.showing-poster img { height: 100%; object-fit: cover; }
+.showing-time {
+  text-align: center;
+  font: 400 clamp(1.4rem, 2.12vw, 2.22rem)/1.2 var(--notable);
+  letter-spacing: .023em;
+  color: var(--gold);
+  border-right: 1px solid #744936;
+  padding: 22px .4em;
+}
+
+.showing-info {
+  padding: 0 clamp(20px, 3vw, 54px);
+  overflow-wrap: anywhere;
+}
+
+.showing h3 {
+  font: 600 clamp(2rem, 2.62vw, 2.85rem)/1.14 var(--serif);
+}
+
+.showing-meta {
+  margin-top: 9px;
+  font-size: clamp(1rem, 1.12vw, 1.15rem);
+  line-height: 1.4;
+  color: #d8bea6;
+  white-space: pre-wrap;
+}
+
+@container (width > 760px) {
+  .showing-description:not(:empty) + .showing-age:not(:empty)::before {
+    content: "   ·   ";
+  }
+}
+
+.showing-language {
+  margin-top: 13px;
+  font-size: clamp(.67rem, .83vw, .8rem);
+  white-space: pre-wrap;
+}
+
+.showing-info p:empty { display: none; }
+
+/* The skyline stays below the last screening, regardless of the list length. */
+.calendar-footer {
+  position: relative;
+  display: grid;
+  grid-template-columns: 23.5% 45.5% 1fr;
+  align-items: center;
+  min-height: 107px;
+  padding: 0 4.3% 6px;
+  background: linear-gradient(90deg, #260911cf, #390e14ed 58%, #34100ecc),
+              url("assets/kalendarium/kiruna-northern-lights.jpg") center 51.3% / cover;
+  color: var(--pale);
+  border-top: 1px solid var(--gold);
+}
+
+.calendar-footer::after {
+  content: "";
+  position: absolute;
+  inset: auto 2.34% 12px;
+  border-bottom: 1px solid var(--brass);
+}
+
+.calendar-footer img { max-width: 243px; }
+.calendar-footer p {
+  font: italic 500 clamp(1.25rem, 2.27vw, 1.8125rem)/1.22 var(--serif);
+  letter-spacing: 0.012em;
+  text-align: center;
+}
+
+.calendar-footer > :last-child { justify-self: end; }
+
+@container (max-width: 760px) {
+  .calendar-banner {
+    min-height: 126px;
+    padding: 20px 4% 46px;
+    background: linear-gradient(#27090da3, #27090da3),
+                url("assets/kalendarium/cinema-auditorium.jpg") 50% 54% / cover;
+  }
+  .calendar-banner h1 { font-size: min(6.72vw, 2.08rem); }
+  .calendar-banner::before {
+    top: 78px;
+    height: 16px;
+    width: min(55vw, 238px);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .calendar-banner::after, .calendar-banner p { display: none; }
+  .day-program { width: 89.3%; margin: 24px auto 35px; }
+  .day-options { gap: 9px; }
+  .day-heading { align-items: center; }
+  .day-heading h2 { font-size: clamp(1.44rem, 6.41vw, 2.05rem); }
+  #screening-count { font-size: .65rem; }
+  .showing {
+    grid-template-columns: clamp(76px, 22vw, 99px) minmax(0, 1fr);
+    align-content: center;
+    align-items: start;
+    column-gap: clamp(14px, 4.4vw, 25px);
+    padding: 18px 0;
+  }
+  .showing-poster { grid-row: 1 / 3; align-self: center; }
+  .showing-time {
+    padding: 0;
+    border: 0;
+    text-align: left;
+    font-size: clamp(1rem, 3.8vw, 1.28rem);
+  }
+  .showing-info { padding: 0; }
+  .showing h3 { font-size: clamp(1.42rem, 5.85vw, 1.92rem); margin-top: 5px; }
+  .showing-meta { margin-top: 7px; font-size: .92rem; white-space: normal; }
+  .showing-age:not(:empty) { display: block; margin-top: .2em; }
+  .showing-language { margin-top: 10px; font-size: .64rem; letter-spacing: .06em; white-space: normal; }
+  .calendar-footer {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: center;
+    gap: 17px;
+    padding: 18px 4%;
+    min-height: 124px;
+    background: linear-gradient(90deg, #301013, #5f1921, #2c0f14);
+  }
+  .calendar-footer > :first-child, .calendar-footer::after { display: none; }
+  .calendar-footer p { color: #d8bea6; font-size: 1.4rem; }
+}
