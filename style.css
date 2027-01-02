@@ -45,7 +45,6 @@ main{
     white-space: nowrap;
     cursor: pointer;
     transition: background .2s, color .2s, box-shadow .2s;
-
 }
 
 .btn-small{ 
@@ -70,11 +69,9 @@ main{
     min-height: var(--header-h);
     padding: 0 clamp(20px, 3.4vw, 44px) 0 clamp(24px, 4.5vw, 58px);
     background:
-        url("images/ornaments/header-border.svg") center / 100% 100% no-repeat,
         linear-gradient(90deg, var(--dark-2), var(--dark-3) 54%, var(--dark-2));
     border-bottom: 2px solid var(--gold);                                               /*guld linjen för HEADER*/
     z-index: 10;
-
 }
 
 .logo{
@@ -113,7 +110,6 @@ main{
     text-transform: uppercase;
     white-space: nowrap;
     transition: color .2s;
-
 }
 .nav-link:hover{
     color: var(--gold);
@@ -136,8 +132,6 @@ main{
         linear-gradient(var(--gold), var(--gold)) left center / calc(50% - 14px) 1px no-repeat,
         linear-gradient(var(--gold), var(--gold)) right center / calc(50% - 14px) 1px no-repeat;
 }
-
-
 
 /*--- HERO ---*/
 .hero{
