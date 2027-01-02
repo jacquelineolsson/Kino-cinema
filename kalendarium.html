@@ -36,13 +36,16 @@
     <main id="innehall" tabindex="-1">
       <div class="calendar-banner">
         <h1>Kalendarium</h1>
-        <p>Se visningar idag och imorgon.</p>
+        <p>Välj ett datum och se vilka filmer som visas.</p>
       </div>
 
       <section class="day-program" aria-labelledby="day-heading">
         <div class="day-options" role="group" aria-label="Välj dag">
           <button type="button" data-offset="0" aria-pressed="true" aria-controls="screenings">Idag</button>
           <button type="button" data-offset="1" aria-pressed="false" aria-controls="screenings">Imorgon</button>
+          <label class="calendar-picker"><span>Välj datum</span>
+            <input id="calendar-date" type="date" aria-controls="screenings">
+          </label>
         </div>
 
         <div class="day-heading" aria-live="polite" aria-atomic="true">

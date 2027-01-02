@@ -225,6 +225,44 @@ body.kalendarium {
   .day-options button { padding-inline: 6px; }
 }
 
+.calendar-picker {
+  flex: 1 1 270px;
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 14px;
+  min-height: 52px;
+  border: 1px solid var(--gold);
+  color: var(--cream);
+  background: var(--dark-btn);
+}
+
+.calendar-picker span {
+  font: 400 .72rem/1.45 var(--notable);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.calendar-picker input {
+  width: 8.7em;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 35px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font: 1rem/1.35 var(--body);
+}
+
+@container (max-width: 40rem) {
+  .calendar-picker { flex-basis: 100%; padding-inline: 10px; }
+}
+
 .day-heading {
   margin-top: clamp(24px, 2.25vw, 40px);
   display: flex;
