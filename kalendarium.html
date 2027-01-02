@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalendarium | Kiruna Bio</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="kalendarium.css">
+  <script src="kalendarium.js" defer></script>
+</head>
+<body class="kalendarium" id="top">
+  <a class="calendar-skip" href="#innehall">Hoppa till innehållet</a>
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Kiruna Bio – till startsidan">
+      <img class="logo-full" src="images/logo/kiruna-bio.svg" alt="Kiruna Bio">
+    </a>
+    <button class="calendar-menu" type="button" aria-expanded="false" aria-controls="huvudmeny" hidden>
+      Meny <span aria-hidden="true"></span>
+    </button>
+    <nav id="huvudmeny" class="nav" aria-label="Huvudmeny">
+      <ul class="nav-list">
+        <li><a href="index.html" class="nav-link">Start</a></li>
+        <li><a href="kalendarium.html" class="nav-link is-active" aria-current="page">Kalendarium</a></li>
+        <li><a href="movie.html" class="nav-link">Filmer</a></li>
+        <!-- These pages do not have destinations in the shared template yet. -->
+        <li><span class="nav-link" role="link" aria-disabled="true" title="Kommer snart">Barnbio</span></li>
+        <li><span class="nav-link" role="link" aria-disabled="true" title="Kommer snart">Evenemang</span></li>
+        <li><span class="nav-link" role="link" aria-disabled="true" title="Kommer snart">Om oss</span></li>
+      </ul>
+      <span class="btn btn-small" role="link" aria-disabled="true" title="Kommer snart">Kontakt</span>
+    </nav>
+  </header>
+
+  <div class="calendar-page">
+    <main id="innehall" tabindex="-1">
+      <div class="calendar-banner">
+        <h1>Kalendarium</h1>
+        <p>Se alla dagens visningstider.</p>
+      </div>
+
+      <section class="day-program" aria-labelledby="day-heading">
+        <div class="day-options">
+          <span class="today-label" aria-current="date">Idag</span>
+        </div>
+
+        <div class="day-heading">
+          <h2 id="day-heading"><time id="today"></time></h2>
+          <span id="screening-count" aria-live="polite"></span>
+        </div>
+        <p id="load-error" role="alert"></p>
+        <ol id="screenings" aria-label="Dagens visningar"></ol>
+      </section>
+    </main>
+
+    <template id="screening-template">
+      <li class="showing">
+        <div class="showing-poster"></div>
+        <time class="showing-time"></time>
+        <div class="showing-info">
+          <h3></h3>
+          <p class="showing-meta"><span class="showing-description"></span><span class="showing-age"></span></p>
+          <p class="showing-language"></p>
+        </div>
+      </li>
+    </template>
+
+    <footer class="calendar-footer">
+      <a href="./index.html" aria-label="Kiruna Bio – startsida">
+        <img src="assets/kalendarium/kiruna-bio-horizontal.svg" alt="Kiruna Bio">
+      </a>
+      <p>En biograf för alla filmälskare</p>
+      <a href="#top">Till toppen</a>
+    </footer>
+  </div>
+</body>
+</html>
