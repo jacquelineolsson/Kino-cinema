@@ -1,17 +1,22 @@
 const dayButtons = document.querySelectorAll(".day-options button");
 const dateLabel = document.querySelector("#selected-date");
 let movieData = null;
+const picker = document.querySelector("#calendar-date");
+let chosenDate = "";
 let dayOffset = 0;
 
 function updateProgram() {
   // Start with Kiruna's date. Count calendar days so clock changes don't affect tomorrow.
   const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Stockholm" });
   const date = new Date(today + "T00:00:00Z");
-  date.setUTCDate(date.getUTCDate() + dayOffset);
+  date.setUTCDate(date.getUTCDate() + 1);
+  const tomorrow = date.toISOString().slice(0, 10);
 
-  const selectedDate = date.toISOString().slice(0, 10);
+  const selectedDate = chosenDate || (dayOffset === 1 ? tomorrow : today);
+  picker.value = selectedDate;
+  const displayDate = new Date(selectedDate + "T00:00:00Z");
   dateLabel.dateTime = selectedDate;
-  dateLabel.textContent = date.toLocaleDateString("sv-SE", {
+  dateLabel.textContent = displayDate.toLocaleDateString("sv-SE", {
     timeZone: "UTC",
     weekday: "long",
     day: "numeric",
@@ -19,7 +24,7 @@ function updateProgram() {
   });
 
   for (const button of dayButtons) {
-    button.setAttribute("aria-pressed", Number(button.dataset.offset) === dayOffset);
+    button.setAttribute("aria-pressed", selectedDate === (button.dataset.offset === "0" ? today : tomorrow));
   }
 
   if (movieData) {
@@ -29,10 +34,25 @@ function updateProgram() {
 
 for (const button of dayButtons) {
   button.addEventListener("click", () => {
+    chosenDate = "";
     dayOffset = Number(button.dataset.offset);
     updateProgram();
   });
 }
+
+// Open the calendar when the visitor clicks the label text.
+document.querySelector(".calendar-picker span").addEventListener("click", (event) => {
+  if (picker.showPicker) {
+    event.preventDefault();
+    picker.showPicker();
+  }
+});
+
+picker.addEventListener("change", () => {
+  dayOffset = 0;
+  chosenDate = picker.value;
+  updateProgram();
+});
 
 function getScreenings(movies, date) {
   const screenings = [];
