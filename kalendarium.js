@@ -1,16 +1,38 @@
-// Use the cinema's date, even when the visitor is outside Sweden.
-const now = new Date();
-const timeZone = "Europe/Stockholm";
-const today = now.toLocaleDateString("sv-SE", { timeZone });
-const dateLabel = document.querySelector("#today");
+const dayButtons = document.querySelectorAll(".day-options button");
+const dateLabel = document.querySelector("#selected-date");
+let movieData = null;
+let dayOffset = 0;
 
-dateLabel.dateTime = today;
-dateLabel.textContent = now.toLocaleDateString("sv-SE", {
-  timeZone,
-  weekday: "long",
-  day: "numeric",
-  month: "long"
-});
+function updateProgram() {
+  // Start with Kiruna's date. Count calendar days so clock changes don't affect tomorrow.
+  const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Stockholm" });
+  const date = new Date(today + "T00:00:00Z");
+  date.setUTCDate(date.getUTCDate() + dayOffset);
+
+  const selectedDate = date.toISOString().slice(0, 10);
+  dateLabel.dateTime = selectedDate;
+  dateLabel.textContent = date.toLocaleDateString("sv-SE", {
+    timeZone: "UTC",
+    weekday: "long",
+    day: "numeric",
+    month: "long"
+  });
+
+  for (const button of dayButtons) {
+    button.setAttribute("aria-pressed", Number(button.dataset.offset) === dayOffset);
+  }
+
+  if (movieData) {
+    displayScreenings(getScreenings(movieData, selectedDate));
+  }
+}
+
+for (const button of dayButtons) {
+  button.addEventListener("click", () => {
+    dayOffset = Number(button.dataset.offset);
+    updateProgram();
+  });
+}
 
 function getScreenings(movies, date) {
   const screenings = [];
@@ -114,7 +136,8 @@ async function loadMovies() {
       throw new Error("Invalid movie data");
     }
 
-    displayScreenings(getScreenings(movies, today));
+    movieData = movies;
+    updateProgram();
   } catch (error) {
     document.querySelector("#load-error").textContent =
       "Det gick inte att hämta visningarna. Försök igen senare.";
@@ -122,6 +145,7 @@ async function loadMovies() {
   }
 }
 
+updateProgram();
 loadMovies();
 
 // The menu stays visible on small screens if JavaScript is unavailable.
